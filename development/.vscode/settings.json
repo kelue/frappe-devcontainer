@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": [
+        "./bench-estate12/apps/frappe"
+    ]
+}
