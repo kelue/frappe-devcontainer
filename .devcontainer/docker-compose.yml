@@ -33,7 +33,6 @@ services:
 
   frappe:
     build: ../images/bench/
-    image: frappe/bench:local
     command: sleep infinity
     environment:
       - SHELL=/bin/bash
