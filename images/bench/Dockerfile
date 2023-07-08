@@ -105,7 +105,7 @@ RUN git clone --depth 1 https://github.com/pyenv/pyenv.git .pyenv \
     && pyenv install $PYTHON_VERSION \
     && PYENV_VERSION=$PYTHON_VERSION_V13 pip install --no-cache-dir virtualenv \
     && PYENV_VERSION=$PYTHON_VERSION pip install --no-cache-dir virtualenv \
-    && pyenv global $PYTHON_VERSION $PYTHON_VERSION_v13 \
+    && pyenv global $PYTHON_VERSION_V13 \
     && sed -Ei -e '/^([^#]|$)/ {a export PYENV_ROOT="/home/frappe/.pyenv" a export PATH="$PYENV_ROOT/bin:$PATH" a ' -e ':a' -e '$!{n;ba};}' ~/.profile \
     && echo 'eval "$(pyenv init --path)"' >>~/.profile \
     && echo 'eval "$(pyenv init -)"' >>~/.bashrc
@@ -144,6 +144,15 @@ RUN wget -qO- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.0/install.sh | 
 EXPOSE 8000-8005 9000-9005 6787
 
 FROM bench as bench-test
+
+#Setup github repo display
+echo '' >> ~/.bashrc \
+echo '#configure prompt to display git branch' >> ~/.bashrc \
+echo 'parse_git_branch() {' >> ~/.bashrc \
+echo '      git branch 2> /dev/null | sed -e \'/^[^*]/d' -e 's/* \(.*\)/(\1)/\' ' >> ~/.bashrc \
+echo '}' >> ~/.bashrc \
+echo '#export PS1="\u@\h \[\e[32m\]\w \[\e[91m\]\$(parse_git_branch)\[\e[00m\]$ " ' >> ~/.bashrc \
+echo 'export PS1="\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\e[91m\]\$(parse_git_branch)\[\033[00m\]\$ “ ' >> ~/.bashrc \
 
 # Print version and verify bashrc is properly sourced so that everything works
 # in the interactive shell and Dockerfile
