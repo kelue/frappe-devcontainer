@@ -19,7 +19,7 @@ get_client_apps() {
 validate_bench_exists() {
   dir="$(pwd)/$bench_name"
   if [ -d "$dir" ]; then
-    echo "Bench already exists. Only site will be created"
+    echo "Bench already exists."
     is_existing_bench=true
   else
     is_existing_bench=false
@@ -28,8 +28,8 @@ validate_bench_exists() {
 
 validate_branch() {
   if [ "$app" == "frappe" ] || [ "$app" == "erpnext" ]; then
-    if [ "$branch" != "develop" ] && [ "$branch" != "version-14" ] && [ "$branch" != "version-13" ]; then
-      echo "Branch should be one of develop or version-14 or version-13"
+    if [ "$branch" != "develop" ] && [ "$branch" != "version-12" ] && [ "$branch" != "version-13" ]; then
+      echo "Branch should be one of develop or version-12 or version-13"
       exit 1
     fi
   fi
@@ -97,11 +97,11 @@ install_apps() {
 init_bench() {
   echo "Creating bench $bench_name"
 
-  if [ "$branch" == "develop" ] || [ "$branch" == "version-14" ]; then
+  if [ "$branch" == "develop" ] || [ "$branch" == "version-13" ]; then
     python_version=python3.10
-    PYENV_VERSION=3.10.5
+    PYENV_VERSION=3.10.12
     NODE_VERSION=v16
-  elif [ "$branch" == "version-13" ]; then
+  elif [ "$branch" == "version-12" ]; then
     python_version=python3.9
     PYENV_VERSION=3.9.9
     NODE_VERSION=v14
@@ -109,7 +109,16 @@ init_bench() {
 
   nvm use "$NODE_VERSION"
   PYENV_VERSION="$PYENV_VERSION" bench init --skip-redis-config-generation --frappe-branch "$branch" --python "$python_version" "$bench_name"
-  cd "$bench_name" || exit
+  
+  cd "$bench_name"
+
+  yarn remove node-sass
+  yarn add -D node-sass@6
+  yarn install
+
+  ./env/bin/pip install --upgrade -e apps/frappe
+
+  touch ./sites/apps.txt
 
   echo "Setting up config"
 
@@ -118,7 +127,6 @@ init_bench() {
   bench set-config -g redis_queue redis://redis-queue:6379
   bench set-config -g redis_socketio redis://redis-socketio:6379
 
-  ./env/bin/pip install honcho
 }
 
 get_apps_from_upstream() {
