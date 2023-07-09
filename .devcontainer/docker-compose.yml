@@ -32,7 +32,7 @@ services:
     image: redis:alpine
 
   frappe:
-    build: ../images/bench/
+    build: ../images/bench
     image: frappe/bench:local
     command: sleep infinity
     environment:
