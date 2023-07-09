@@ -32,8 +32,7 @@ services:
     image: redis:alpine
 
   frappe:
-    build: ../images/bench
-    image: frappe/bench:local
+    build: ../images/bench/
     command: sleep infinity
     environment:
       - SHELL=/bin/bash
