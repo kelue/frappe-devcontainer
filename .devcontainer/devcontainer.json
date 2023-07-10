@@ -3,8 +3,8 @@
   "forwardPorts": [8000, 9000, 6787, 3306],
   "remoteUser": "frappe",
   "hostRequirements": {
-    "cpus": 8,
-    "memory": "8gb",
+    "cpus": 16,
+    "memory": "16gb",
     "storage": "32gb"
   }, 
   "settings": {

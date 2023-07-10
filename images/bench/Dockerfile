@@ -145,15 +145,6 @@ EXPOSE 8000-8005 9000-9005 6787
 
 FROM bench as bench-test
 
-#Setup github repo display
-echo '' >> ~/.bashrc \
-echo '#configure prompt to display git branch' >> ~/.bashrc \
-echo 'parse_git_branch() {' >> ~/.bashrc \
-echo '      git branch 2> /dev/null | sed -e \'/^[^*]/d' -e 's/* \(.*\)/(\1)/\' ' >> ~/.bashrc \
-echo '}' >> ~/.bashrc \
-echo '#export PS1="\u@\h \[\e[32m\]\w \[\e[91m\]\$(parse_git_branch)\[\e[00m\]$ " ' >> ~/.bashrc \
-echo 'export PS1="\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\e[91m\]\$(parse_git_branch)\[\033[00m\]\$ “ ' >> ~/.bashrc \
-
 # Print version and verify bashrc is properly sourced so that everything works
 # in the interactive shell and Dockerfile
 
