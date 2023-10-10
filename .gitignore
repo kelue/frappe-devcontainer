@@ -7,7 +7,9 @@ sites
 development/*
 !development/README.md
 !development/installer.sh
+!development/installer13.sh
 !development/apps-example.json
+!development/apps.json
 !development/vscode-example/
 !development/.vscode
 

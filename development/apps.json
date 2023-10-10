@@ -1,0 +1,26 @@
+{
+    "client_name": [
+      {
+        "name": "frappe",
+        "branch": "version-13",
+        "upstream": "git@github.com:frappe/frappe.git",
+        "fork": "[your fork]"
+      },
+      {
+        "name": "erpnext",
+        "branch": "version-13",
+        "upstream": "git@github.com:frappe/erpnext.git"
+      },
+      {
+        "name": "waba_integration",
+        "branch": "develop",
+        "upstream": "git@github.com:VencoAfrica/WABA.git"
+      },
+      {
+        "name": "rota_assignment",
+        "branch": "master",
+        "upstream": "git@github.com:VencoAfrica/rota_assignment.git"
+      }
+    ]
+  }
+  
